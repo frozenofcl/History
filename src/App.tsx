@@ -1,3 +1,4 @@
+import Header from './components/Header';
 import { useState, useEffect, useRef } from 'react';
 import { 
   GraduationCap, Code, 
