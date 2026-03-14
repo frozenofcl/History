@@ -6,3 +6,8 @@ body {
   background-color: #030712; /* Tailwind gray-950 */
   color: #f3f4f6; /* Tailwind gray-100 */
 }
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgb(var(--background)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--border)); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--secondary)); }
