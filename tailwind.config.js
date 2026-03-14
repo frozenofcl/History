@@ -4,16 +4,21 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        gray: {
-          700: '#374151',
-          800: '#1f2937',
-          900: '#111827',
-          950: '#030712',
-        }
-      }
+        background: "rgb(var(--background))",
+        surface: "rgb(var(--surface))",
+        primary: "rgb(var(--primary))",
+        secondary: "rgb(var(--secondary))",
+        muted: "rgb(var(--muted))",
+        border: "rgb(var(--border))",
+      },
+      fontFamily: {
+        sans: ['Poppins', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'], 
+      },
     },
   },
   plugins: [],
