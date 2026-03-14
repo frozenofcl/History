@@ -33,7 +33,6 @@ const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // SMOOTHER TRANSITION LOGIC
   useEffect(() => {
     const interval = setInterval(() => {
       setIsFading(true); 
@@ -58,7 +57,6 @@ const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
       localStorage.setItem('theme', 'light');
     }
     
-    // Call the function passed from App.tsx to trigger the Preloader
     onThemeSwitch();
   };
 
@@ -74,7 +72,6 @@ const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
           <div className="flex flex-col">
             <span className="text-black dark:text-white font-semibold text-sm leading-tight">Sabareesh</span>
             <div className="flex items-center gap-1.5 text-[10px] text-gray-500 dark:text-gray-400 overflow-hidden h-4">
-              
               <span 
                 className={`transition-all duration-700 ease-in-out transform ${
                   isFading 
@@ -84,7 +81,6 @@ const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
               >
                 {STATUS_MESSAGES[statusIndex]}
               </span>
-              
               <div className="flex items-center gap-0.5" aria-hidden="true">
                 <div className="w-1 h-1 rounded-full bg-emerald-500 animate-[pulse_1.5s_ease-in-out_infinite]"></div>
                 <div className="w-1 h-1 rounded-full bg-emerald-500 animate-[pulse_1.5s_ease-in-out_infinite_0.2s]"></div>
@@ -103,13 +99,14 @@ const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
             {isDark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
+          {/* ── Boxy Back to Portfolio Button ── */}
           <a 
             href="https://frozenn.in/"
-            className="flex items-center gap-1.5 rounded-full text-xs px-4 py-1.5 relative overflow-hidden group border border-black/10 dark:border-white/10 bg-white/60 dark:bg-white/5 backdrop-blur-md text-black dark:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-all shadow-sm outline-none focus:outline-none"
+            className="flex items-center gap-2 rounded-lg text-xs px-4 py-2 font-medium border border-gray-200 bg-white text-black hover:bg-gray-50 dark:bg-black dark:text-white dark:border-gray-800 dark:hover:bg-gray-900 transition-all shadow-sm active:scale-95"
           >
-            <ArrowLeft size={14} className="relative z-10" />
-            <span className="relative z-10 hidden sm:inline">Back to Portfolio</span>
-            <span className="relative z-10 sm:hidden">Portfolio</span>
+            <ArrowLeft size={14} />
+            <span className="hidden sm:inline">Back to Portfolio</span>
+            <span className="sm:hidden">Portfolio</span>
           </a>
         </div>
       </div>
