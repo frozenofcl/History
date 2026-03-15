@@ -61,7 +61,7 @@ const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
   };
 
   return (
-    <header className={`fixed top-4 left-0 right-0 z-50 transition-all duration-300 mx-auto max-w-4xl w-[calc(100%-2rem)] md:w-full rounded-full border ${scrolled ? 'bg-gradient-to-b from-white/40 to-white/10 dark:from-white/10 dark:to-transparent backdrop-blur-2xl border-white/40 dark:border-white/10 shadow-[0_8px_32px_0_rgba(31,38,135,0.1),inset_0_1px_1px_rgba(255,255,255,0.6)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.1)]' : 'bg-transparent border-transparent shadow-none'}`}>
+    <header className={`fixed top-4 left-0 right-0 z-50 transition-all duration-300 mx-auto max-w-4xl w-[calc(100%-2rem)] md:w-full rounded-full border ${scrolled ? 'bg-gradient-to-b from-white/40 to-white/10 dark:from-white/10 dark:to-transparent backdrop-blur-2xl border-white/40 dark:border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,0.6)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.1)]' : 'bg-transparent border-transparent shadow-none'}`}>
       <div className="px-4 py-2 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <img 
