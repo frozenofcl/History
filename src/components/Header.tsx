@@ -15,8 +15,20 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
   const [scrolled, setScrolled] = useState(false);
   
+  // UPDATED: Sync theme from URL parameters first
   const [isDark, setIsDark] = useState(() => {
     if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const urlTheme = params.get('theme');
+      
+      if (urlTheme === 'dark' || urlTheme === 'light') {
+        const isUrlDark = urlTheme === 'dark';
+        document.documentElement.classList.toggle('dark', isUrlDark);
+        localStorage.setItem('theme', urlTheme);
+        // Clean up the URL
+        window.history.replaceState({}, document.title, window.location.pathname);
+        return isUrlDark;
+      }
       return document.documentElement.classList.contains('dark');
     }
     return true; 
@@ -99,9 +111,9 @@ const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
             {isDark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
-          {/* ── Boxy Back to Portfolio Button ── */}
+          {/* UPDATED: Pass the current theme via URL */}
           <a 
-            href="https://frozenn.in/"
+            href={`https://frozenn.in/?theme=${isDark ? 'dark' : 'light'}`}
             className="flex items-center gap-2 rounded-lg text-xs px-4 py-2 font-medium border border-gray-200 bg-white text-black hover:bg-gray-50 dark:bg-black dark:text-white dark:border-gray-800 dark:hover:bg-gray-900 transition-all shadow-sm active:scale-95"
           >
             <ArrowLeft size={14} />
