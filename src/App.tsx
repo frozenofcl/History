@@ -75,7 +75,7 @@ export default function App() {
     { year: "2024", title: "College Enrollment", description: "Joined Bharathidasan College of Arts and Science, Erode to pursue a Bachelor's degree in Computer Technology.", icon: Building },
     { year: "2025", title: "Global Recognition & Certifications", subtitle: "Microsoft & Salesforce", description: "Selected as a Microsoft Office Tour Participant, completed 14 Microsoft Certifications via MS Learn, and recognized by Salesforce as an Agentblazer Innovator.", icon: Award },
     { year: "2025", title: "Building & Open Source", subtitle: "8 Projects Completed", description: "Developed and launched multiple projects including AiPedia, ByteSense, GradeCalculator, and my personal Portfolio.", icon: FolderGit2 },
-    { year: "2025 - Present", title: "Current Journey", subtitle: "2nd Year Computer Technology Student", description: "Actively building projects, exploring Web Development & Software Engineering, and learning modern technologies every day.", icon: Target }
+    { year: "2026 - Present", title: "Current Journey", subtitle: "2nd Year Computer Technology Student", description: "Actively building projects, exploring Web Development & Software Engineering, and learning modern technologies every day.", icon: Target }
   ];
 
   const stats = [
