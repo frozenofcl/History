@@ -15,7 +15,7 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
   const [scrolled, setScrolled] = useState(false);
   
-  // UPDATED: Sync theme from URL parameters first
+  // Sync theme from URL parameters first
   const [isDark, setIsDark] = useState(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -94,9 +94,9 @@ const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
                 {STATUS_MESSAGES[statusIndex]}
               </span>
               <div className="flex items-center gap-0.5" aria-hidden="true">
-                <div className="w-1 h-1 rounded-full bg-emerald-500 animate-[pulse_1.5s_ease-in-out_infinite]"></div>
-                <div className="w-1 h-1 rounded-full bg-emerald-500 animate-[pulse_1.5s_ease-in-out_infinite_0.2s]"></div>
-                <div className="w-1 h-1 rounded-full bg-emerald-500 animate-[pulse_1.5s_ease-in-out_infinite_0.4s]"></div>
+                <div className="w-1 h-1 rounded-full bg-[#bd0000] animate-[pulse_1.5s_ease-in-out_infinite]"></div>
+                <div className="w-1 h-1 rounded-full bg-[#bd0000] animate-[pulse_1.5s_ease-in-out_infinite_0.2s]"></div>
+                <div className="w-1 h-1 rounded-full bg-[#bd0000] animate-[pulse_1.5s_ease-in-out_infinite_0.4s]"></div>
               </div>
             </div>
           </div>
@@ -111,10 +111,10 @@ const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
             {isDark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
-          {/* UPDATED: Pass the current theme via URL */}
+          {/* Pass the current theme via URL & updated to true neutral colors */}
           <a 
             href={`https://frozenn.in/?theme=${isDark ? 'dark' : 'light'}`}
-            className="flex items-center gap-2 rounded-lg text-xs px-4 py-2 font-medium border border-gray-200 bg-white text-black hover:bg-gray-50 dark:bg-black dark:text-white dark:border-gray-800 dark:hover:bg-gray-900 transition-all shadow-sm active:scale-95"
+            className="flex items-center gap-2 rounded-lg text-xs px-4 py-2 font-medium border border-black/10 bg-white text-black hover:bg-black/5 dark:bg-black dark:text-white dark:border-white/20 dark:hover:bg-white/10 transition-all shadow-sm active:scale-95"
           >
             <ArrowLeft size={14} />
             <span className="hidden sm:inline">Back to Portfolio</span>
