@@ -94,9 +94,10 @@ const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
                 {STATUS_MESSAGES[statusIndex]}
               </span>
               <div className="flex items-center gap-0.5" aria-hidden="true">
-                <div className="w-1 h-1 rounded-full bg-sky-500 animate-[pulse_1.5s_ease-in-out_infinite]"></div>
-                <div className="w-1 h-1 rounded-full bg-sky-500 animate-[pulse_1.5s_ease-in-out_infinite_0.2s]"></div>
-                <div className="w-1 h-1 rounded-full bg-sky-500 animate-[pulse_1.5s_ease-in-out_infinite_0.4s]"></div>
+                {/* Changed from bg-sky-500 to bg-purple-700 */}
+                <div className="w-1 h-1 rounded-full bg-purple-700 animate-[pulse_1.5s_ease-in-out_infinite]"></div>
+                <div className="w-1 h-1 rounded-full bg-purple-700 animate-[pulse_1.5s_ease-in-out_infinite_0.2s]"></div>
+                <div className="w-1 h-1 rounded-full bg-purple-700 animate-[pulse_1.5s_ease-in-out_infinite_0.4s]"></div>
               </div>
             </div>
           </div>
