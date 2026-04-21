@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Moon, Sun, ArrowLeft } from 'lucide-react'; 
-
+import { Moon, Sun, ArrowLeft } from 'lucide-react';
 const STATUS_MESSAGES = [
   "Documenting my journey",
   "Continuous learner",
@@ -15,7 +14,6 @@ interface HeaderProps {
 const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
   const [scrolled, setScrolled] = useState(false);
   
-  // Sync theme from URL parameters first
   const [isDark, setIsDark] = useState(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
@@ -25,13 +23,12 @@ const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
         const isUrlDark = urlTheme === 'dark';
         document.documentElement.classList.toggle('dark', isUrlDark);
         localStorage.setItem('theme', urlTheme);
-        // Clean up the URL
         window.history.replaceState({}, document.title, window.location.pathname);
         return isUrlDark;
       }
       return document.documentElement.classList.contains('dark');
     }
-    return true; 
+    return true;
   });
   
   const [statusIndex, setStatusIndex] = useState(0);
@@ -47,12 +44,12 @@ const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setIsFading(true); 
+      setIsFading(true);
       setTimeout(() => {
-        setStatusIndex((prev) => (prev + 1) % STATUS_MESSAGES.length); 
-        setIsFading(false); 
-      }, 500); 
-    }, 4000); 
+        setStatusIndex((prev) => (prev + 1) % STATUS_MESSAGES.length);
+        setIsFading(false);
+      }, 500);
+    }, 4000);
 
     return () => clearInterval(interval);
   }, []);
@@ -73,17 +70,17 @@ const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
   };
 
   return (
-    <header className={`fixed top-4 left-0 right-0 z-50 transition-all duration-300 mx-auto max-w-4xl w-[calc(100%-2rem)] md:w-full rounded-full border ${scrolled ? 'bg-gradient-to-b from-white/40 to-white/10 dark:from-white/10 dark:to-transparent backdrop-blur-2xl border-white/40 dark:border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.1),inset_0_1px_1px_rgba(255,255,255,0.6)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.1)]' : 'bg-transparent border-transparent shadow-none'}`}>
+    <header className={`fixed top-4 left-0 right-0 z-50 transition-all duration-300 mx-auto max-w-4xl w-[calc(100%-2rem)] md:w-full rounded-full border ${scrolled ? 'bg-gradient-to-b from-white/40 to-white/10 dark:from-white/10 dark:to-transparent backdrop-blur-2xl border-white/40 dark:border-white/10 shadow-[0_8px_32px_0_rgba(31,38,135,0.1),inset_0_1px_1px_rgba(255,255,255,0.6)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.4),inset_0_1px_1px_rgba(255,255,255,0.1)]' : 'bg-transparent border-transparent shadow-none'}`}>
       <div className="px-4 py-2 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <img 
             src="https://avatars.githubusercontent.com/u/174297688?s=400&u=508e39659f0b8caea9123ef919370168414f7e28&v=4" 
             alt="Sabareesh Avatar" 
-            className="w-10 h-10 rounded-full border-2 border-black/10 dark:border-white/10 transition-transform"
+            className="w-10 h-10 rounded-full border-2 border-border transition-transform"
           />
           <div className="flex flex-col">
-            <span className="text-black dark:text-white font-semibold text-sm leading-tight">Sabareesh</span>
-            <div className="flex items-center gap-1.5 text-[10px] text-gray-500 dark:text-gray-400 overflow-hidden h-4">
+            <span className="text-primary font-semibold text-sm leading-tight">Sabareesh</span>
+            <div className="flex items-center gap-1.5 text-[10px] text-secondary overflow-hidden h-4">
               <span 
                 className={`transition-all duration-700 ease-in-out transform ${
                   isFading 
@@ -93,7 +90,7 @@ const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
               >
                 {STATUS_MESSAGES[statusIndex]}
               </span>
-             <div className="flex items-center gap-0.5" aria-hidden="true">
+              <div className="flex items-center gap-0.5" aria-hidden="true">
                 <div className="w-1 h-1 rounded-full bg-green-500 animate-[pulse_1.5s_ease-in-out_infinite]"></div>
                 <div className="w-1 h-1 rounded-full bg-green-500 animate-[pulse_1.5s_ease-in-out_infinite_0.2s]"></div>
                 <div className="w-1 h-1 rounded-full bg-green-500 animate-[pulse_1.5s_ease-in-out_infinite_0.4s]"></div>
@@ -105,20 +102,19 @@ const Header: React.FC<HeaderProps> = ({ onThemeSwitch }) => {
         <div className="flex items-center gap-1.5 sm:gap-2">
           <button 
             onClick={toggleTheme}
-            className="p-2 rounded-full text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+            className="p-2 rounded-full text-secondary hover:text-primary hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
             aria-label="Toggle theme"
           >
             {isDark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
-          {/* Pass the current theme via URL & updated to true neutral colors */}
-          <a 
+          <a
             href={`https://frozenn.in/?theme=${isDark ? 'dark' : 'light'}`}
-            className="flex items-center gap-2 rounded-lg text-xs px-4 py-2 font-medium border border-black/10 bg-white text-black hover:bg-black/5 dark:bg-black dark:text-white dark:border-white/20 dark:hover:bg-white/10 transition-all shadow-sm active:scale-95"
+            className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl border border-black/20 dark:border-white/10 text-primary font-medium text-sm hover:bg-black/[0.06] dark:hover:bg-white/5 hover:border-black/40 dark:hover:border-white/20 transition-all duration-200"
           >
-            <ArrowLeft size={14} />
-            <span className="hidden sm:inline">Back to Portfolio</span>
-            <span className="sm:hidden">Portfolio</span>
+            <ArrowLeft size={18} />
+            <span className="hidden sm:inline">Return</span>
+            <span className="sm:hidden">Return</span>
           </a>
         </div>
       </div>
