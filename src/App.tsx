@@ -188,7 +188,7 @@ export default function App() {
 
         <footer className={`mt-8 text-center text-[11px] text-secondary border-t border-black/10 dark:border-white/10 pt-6 pb-2 ${animClass}`} style={{ animationDelay: '600ms' }}>
             <p>
-                Built by Sabareesh. Find me on <a href="https://discord.com/users/1272910357517701147" className="text-muted font-semibold hover:underline">Discord</a> and <a href="https://github.com/Frozen-47" className="text-muted font-semibold hover:underline">GitHub</a>
+                Built by Sabareesh. Find me on <a href="https://discord.com/users/1272910357517701147" className="text-muted font-semibold hover:underline">Discord</a> and <a href="https://github.com/frozenofcl" className="text-muted font-semibold hover:underline">GitHub</a>
             </p>
         </footer>
 
