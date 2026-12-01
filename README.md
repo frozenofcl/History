@@ -1,4 +1,3 @@
-<hr>
 
 <p align="center">
   <a href="https://frozenn.in">
